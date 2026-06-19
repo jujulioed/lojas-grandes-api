@@ -1,4 +1,4 @@
-package com.jujulioed.lojasGrandes.Entity;
+package com.jujulioed.lojasGrandes.entity;
 
 public class User {
     private int id;
