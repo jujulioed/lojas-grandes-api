@@ -10,5 +10,5 @@ public interface UserRepository {
     List<User> findUsers(int size, int offset);
     Integer save(User user);
     Integer update(User user, int id);
-    Integer delete(User user, int id);
+    Integer delete(int id);
 }
