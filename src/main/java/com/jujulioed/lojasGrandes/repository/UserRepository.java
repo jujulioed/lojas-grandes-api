@@ -9,6 +9,6 @@ public interface UserRepository {
     Optional<User> findById(Long id);
     List<User> findUsers(int size, int offset);
     Integer save(User user);
-    Integer update(User user, int id);
-    Integer delete(int id);
+    Integer update(User user, Long id);
+    Integer delete(Long id);
 }
