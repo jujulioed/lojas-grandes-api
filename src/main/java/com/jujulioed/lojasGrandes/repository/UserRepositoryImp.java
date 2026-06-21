@@ -50,7 +50,7 @@ public class UserRepositoryImp implements UserRepository {
     }
 
     @Override
-     public Integer update(User user, int id) {
+     public Integer update(User user, Long id) {
         return this.jdbc
             .sql("UPDATE users SET name = :name, email = :email, phone = :phone, address = :address, user_active = :user_active WHERE id = :id")
             .param("name", user.getName())
@@ -64,7 +64,7 @@ public class UserRepositoryImp implements UserRepository {
 
     // Delete doesn't delete the registry, it only deactivate the user.
     @Override
-    public Integer delete(int id) {
+    public Integer delete(Long id) {
         return this.jdbc
             .sql("UPDATE users SET user_active = false WHERE id = :id")
             .param("id", id)
