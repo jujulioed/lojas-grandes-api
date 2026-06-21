@@ -31,6 +31,13 @@ public class UserService {
         Assert.state(savedUser == 1, "Error saving: " + user.getName());
     }
 
+    public void updateUser(Long id, User user) {
+        int updatedUser = this.userRepository.update(user, id);
+        if (updatedUser == 0) {
+            throw new RuntimeException("User not found to be updated");
+        }
+    }
+
     public void delete(Long id) {
         int delete = userRepository.delete(id);
         if (delete == 0) {
