@@ -58,7 +58,7 @@ public class UserRepositoryImp implements UserRepository {
             .param("email", user.getEmail())
             .param("phone", user.getTelephone())
             .param("address", user.getAddress())
-            .param("user_active", user.isUserActive())
+            .param("user_active", true)
             .param("id", id)
             .update();
     }
