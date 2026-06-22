@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
     phone VARCHAR(15),
     address VARCHAR(255),
     user_active BOOLEAN NOT NULL,
-    created_at TIMESTAMP NOT NULL
+    created_at TIMESTAMPTZ NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS products(

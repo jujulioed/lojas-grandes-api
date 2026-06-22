@@ -1,6 +1,7 @@
 package com.jujulioed.lojasGrandes.repository;
 
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,13 +40,13 @@ public class UserRepositoryImp implements UserRepository {
     @Override
     public Integer save(User user) {
         return this.jdbc
-            .sql("INSERT INTO users (name, email, phone, address, user_active, created_at) VALUES (:name, :phone, :address, :user_active, :created_at)")
+            .sql("INSERT INTO users (name, email, phone, address, user_active, created_at) VALUES (:name, :email, :phone, :address, :user_active, :created_at)")
             .param("name", user.getName())
             .param("email", user.getEmail())
             .param("phone", user.getTelephone())
             .param("address", user.getAddress())
             .param("user_active", true)
-            .param("created_at", Instant.now())
+            .param("created_at", Instant.now().atOffset(ZoneOffset.UTC))
             .update();
     }
 

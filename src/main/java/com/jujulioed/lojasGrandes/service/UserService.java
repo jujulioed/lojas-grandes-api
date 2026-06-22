@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
+import com.jujulioed.lojasGrandes.dto.UserDTO;
 import com.jujulioed.lojasGrandes.entity.User;
 import com.jujulioed.lojasGrandes.repository.UserRepository;
 
@@ -26,7 +27,8 @@ public class UserService {
         return this.userRepository.findById(id);
     }
 
-    public void saveUser(User user) {
+    public void saveUser(UserDTO userDTO) {
+        User user = new User(userDTO);
         int savedUser = this.userRepository.save(user);
         Assert.state(savedUser == 1, "Error saving: " + user.getName());
     }

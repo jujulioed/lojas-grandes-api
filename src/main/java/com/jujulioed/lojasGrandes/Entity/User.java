@@ -1,24 +1,25 @@
 package com.jujulioed.lojasGrandes.entity;
 
+import com.jujulioed.lojasGrandes.dto.UserDTO;
+
 public class User {
     private int id;
     private String name;
     private String email;
-    private String telephone;
+    private String phone;
     private String address;
     private boolean userActive;
     private String createdAt;
 
-    public User(int id, String name, String email, String telephone, String address, boolean userActive, String createdAt) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.telephone = telephone;
-        this.address = address;
-        this.userActive = userActive;
-        this.createdAt = createdAt;
+    public User() {
     }
 
+    public User(UserDTO userDTO) {
+        this.name = userDTO.name();
+        this.email = userDTO.email();
+        this.phone = userDTO.telephone();
+        this.address = userDTO.address();
+    }
 
     // Getters
     public int getId() {
@@ -34,7 +35,7 @@ public class User {
     }
 
     public String getTelephone() {
-        return telephone;
+        return phone;
     }
 
     public String getAddress() {
@@ -60,7 +61,7 @@ public class User {
     }
 
     public void setTelephone(String telephone) {
-        this.telephone = telephone;
+        this.phone = telephone;
     }
 
     public void setAddress(String address) {

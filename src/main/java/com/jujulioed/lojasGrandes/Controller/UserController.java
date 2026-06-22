@@ -17,11 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.jujulioed.lojasGrandes.dto.UserDTO;
 import com.jujulioed.lojasGrandes.entity.User;
 import com.jujulioed.lojasGrandes.service.UserService;
-
-
-
 
 
 @RestController
@@ -60,7 +58,7 @@ public class UserController {
     }
 
     @PostMapping()
-    public ResponseEntity<Void> postUser(@RequestBody User user) {
+    public ResponseEntity<Void> postUser(@RequestBody UserDTO user) {
         logger.info("endpoint acessed: POST => user/");
         this.userService.saveUser(user);        
         return ResponseEntity.status(201).build();
